@@ -3,18 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Maison — Contemporary French Dining in New York</title>
-  <meta name="description" content="Maison is an intimate contemporary French restaurant in New York. Seasonal tasting menus, a considered 240-bottle cellar, thirty-six seats. Reserve your evening.">
+  <title>Maison | Contemporary French Dining</title>
+  <meta name="description" content="Discover Maison, a contemporary French dining concept featuring seasonal menus, thoughtful hospitality, and an intimate dining experience.">
   <meta name="theme-color" content="#0a0908">
   <meta name="color-scheme" content="dark">
 
-  <!-- Replace the domain with the live one -->
-  <link rel="canonical" href="https://www.maison-restaurant.com/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Maison">
   <meta property="og:title" content="Maison — Contemporary French Dining">
   <meta property="og:description" content="Seasonal tasting menus, a considered cellar, and an evening to remember. Thirty-six seats.">
-  <meta property="og:url" content="https://www.maison-restaurant.com/">
   <meta property="og:image" content="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1200&q=80">
   <meta name="twitter:card" content="summary_large_image">
 
@@ -29,28 +26,7 @@
   <!-- Content is only hidden for animation when JavaScript is available -->
   <script>document.documentElement.classList.add('js');</script>
 
-  <!-- Structured data. Replace address, phone and URLs with the real details. -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Restaurant",
-    "name": "Maison",
-    "description": "Intimate contemporary French restaurant with seasonal tasting menus and a considered cellar.",
-    "url": "https://www.maison-restaurant.com/",
-    "image": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1600&q=80",
-    "servesCuisine": "Contemporary French",
-    "priceRange": "$$$$",
-    "telephone": "+1-212-555-0142",
-    "email": "hello@maison-restaurant.com",
-    "acceptsReservations": "True",
-    "hasMenu": "https://www.maison-restaurant.com/#menu",
-    "address": { "@type": "PostalAddress", "streetAddress": "27 Marlowe Street", "addressLocality": "New York", "addressRegion": "NY", "postalCode": "10012", "addressCountry": "US" },
-    "openingHoursSpecification": [
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "18:00", "closes": "23:00" },
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "17:00", "closes": "21:30" }
-    ]
-  }
-  </script>
+  <!-- Structured data is intentionally omitted until real business details and a permanent domain exist. -->
 </head>
 <body>
 
@@ -65,7 +41,7 @@
 
   <!-- Navigation -->
   <header class="nav" id="nav">
-    <a href="#home" class="nav__logo" aria-label="Maison — back to top">Maison</a>
+    <a href="#home" class="nav__logo" aria-label="Maison home">Maison</a>
 
     <nav class="nav__links" id="navLinks" aria-label="Primary">
       <a href="#about" data-link>About</a>
@@ -305,13 +281,13 @@
           </form>
 
           <!-- Shown after validation. Nothing is submitted anywhere: the guest sends the request from their own email app. -->
-          <div class="review" id="review" hidden>
+          <div class="review" id="review" role="status" aria-live="polite" hidden>
             <p class="eyebrow">Almost there</p>
             <h3 id="reviewTitle" tabindex="-1">Your request, ready to send.</h3>
             <dl class="review__list" id="reviewList"></dl>
             <p class="review__note">Nothing has been sent yet. Press the button to open your email app with these details filled in, then send the message. Prefer to speak to someone? Call <a class="textlink" href="tel:+12125550142">+1 (212) 555-0142</a>.</p>
             <div class="review__actions">
-              <a class="btn" id="sendMail" href="#">Send by Email</a>
+              <a class="btn" id="sendMail" href="#">Open Email App</a>
               <button class="btn btn--ghost" id="editRequest" type="button">Edit details</button>
             </div>
           </div>
@@ -326,7 +302,7 @@
           <p class="eyebrow reveal"><span class="num">05</span> Visit</p>
           <h2 class="title reveal" id="contact-title" style="--d:.08s">Find <em>Maison.</em></h2>
           <address class="contact__address reveal" style="--d:.16s">27 Marlowe Street<br>New York, NY 10012</address>
-          <a class="link reveal" style="--d:.24s" href="https://www.google.com/maps/search/?api=1&amp;query=27+Marlowe+Street+New+York+NY+10012" target="_blank" rel="noopener noreferrer">Get directions <span aria-hidden="true">→</span><span class="sr-only">(opens in a new tab)</span></a>
+          <p class="reveal" style="--d:.24s">New York, NY</p>
         </div>
 
         <dl class="contact__list" data-stagger>
@@ -347,19 +323,13 @@
           <a href="#home" class="footer__logo">Maison</a>
           <p>Contemporary French dining in New York. Thirty-six seats, one evening at a time.</p>
           <p class="footer__status" id="openStatus" hidden></p>
-          <!-- Replace each # with the real profile URL -->
-          <ul class="footer__social" aria-label="Social media">
-            <li><a href="#">Instagram</a></li>
-            <li><a href="#">Facebook</a></li>
-            <li><a href="#">Press</a></li>
-            <li><a href="#">Careers</a></li>
-          </ul>
+          <p class="footer__small footer__concept">Independent restaurant concept website. Business details are illustrative.</p>
         </div>
 
         <div class="footer__col reveal">
           <h2 class="footer__h">Visit</h2>
           <address>27 Marlowe Street<br>New York, NY 10012</address>
-          <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=27+Marlowe+Street+New+York+NY+10012" target="_blank" rel="noopener noreferrer">Directions <span aria-hidden="true">→</span><span class="sr-only">(opens in a new tab)</span></a>
+
         </div>
 
         <div class="footer__col reveal">
@@ -380,11 +350,6 @@
 
       <div class="footer__bottom">
         <p class="footer__copy">© <span id="year">2026</span> Maison. All rights reserved.</p>
-        <ul class="footer__legal">
-          <li><a href="#">Privacy</a></li>
-          <li><a href="#">Terms</a></li>
-          <li><a href="#">Accessibility</a></li>
-        </ul>
         <a href="#home" class="footer__totop">Back to top <span aria-hidden="true">↑</span></a>
       </div>
     </div>

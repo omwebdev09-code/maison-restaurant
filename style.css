@@ -461,3 +461,27 @@ body.loaded .hero__foot { opacity: 1; transform: none; }
   .js .reveal, .js .hero__title .line > span, .js .hero__eyebrow, .js .hero__foot, .js .hero__info { opacity: 1; transform: none; }
   .js .reveal--mask img { clip-path: none; }
 }
+
+
+/* ---------- Final responsive and interaction safeguards ---------- */
+html { overflow-x: clip; }
+body { min-width: 320px; overflow-x: clip; }
+img, video, iframe { max-width: 100%; }
+button, input, textarea, select { font: inherit; }
+a, button { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 4px; }
+.nav__logo, .footer__logo { text-decoration: none; }
+.nav__links a, .footer a, .contact a { overflow-wrap: anywhere; }
+.footer__concept { margin-top: .8rem; max-width: 36ch; font-size: .75rem; opacity: .75; }
+
+@media (max-width: 560px) {
+  .container { width: min(100% - 2.2rem, var(--max)); }
+  .nav { padding-inline: 1.1rem; }
+  .nav__links { padding-inline: 1.4rem; }
+  .reserve__card { padding: 1.25rem; }
+  .hero__info p { overflow-wrap: anywhere; }
+  .menu__top { align-items: flex-start; }
+  .menu__dots { min-width: .5rem; }
+  .menu__name { overflow-wrap: anywhere; }
+  .footer__bottom { min-width: 0; }
+}

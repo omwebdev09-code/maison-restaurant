@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0908">
+  <meta name="description" content="The page you requested could not be found. Return to Maison.">
+  <title>Page Not Found | Maison</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a0908'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='40' text-anchor='middle' fill='%23b49b69'%3EM%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .error-page { min-height: 100svh; display: grid; place-items: center; text-align: center; padding: 2rem; background: var(--ink); color: var(--ivory); }
+    .error-page__inner { max-width: 38rem; }
+    .error-page__code { color: var(--gold); font-size: .75rem; letter-spacing: .3em; text-transform: uppercase; margin-bottom: 1.5rem; }
+    .error-page h1 { font: 300 clamp(3.5rem, 10vw, 6.5rem)/.95 var(--serif); margin-bottom: 1.2rem; }
+    .error-page p:not(.error-page__code) { color: var(--c-dim); margin: 0 auto 2rem; max-width: 32rem; }
+  </style>
+</head>
+<body>
+  <main class="error-page">
+    <div class="error-page__inner">
+      <p class="error-page__code">404 · Page not found</p>
+      <h1>This table<br><em>isn't here.</em></h1>
+      <p>The page may have moved, or the address may be incorrect. You can return to the Maison homepage.</p>
+      <a class="btn" href="/">Return to Maison</a>
+    </div>
+  </main>
+</body>
+</html>
