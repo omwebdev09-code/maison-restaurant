@@ -1,0 +1,30 @@
+/* ==========================================================
+   MAISON — Motion layer  ("Candlelit depth")
+   Loaded after style.css. Every rule here is either gated by a
+   class script.js adds only when motion is allowed (html.motion-on,
+   html.corridor-on, html.tile-parallax) or is harmless at rest,
+   so the page reads fully without JS or with reduced motion.
+   ========================================================== */
+
+/* ---------- Hero window ---------- */
+html.motion-on .hero__frame { transform-origin: 50% 50%; will-change: transform; }
+
+/* ---------- SplitText line masks ----------
+   SplitText wraps each line in an overflow:clip mask. Cormorant's italic
+   overhang and descenders sit outside the line box at these tight
+   line-heights, so the mask gets a little breathing room. */
+.split-line-mask { padding: 0 .1em .16em 0; margin: 0 -.1em -.16em 0; }
+
+/* ---------- Menu peek (desktop, hover-capable only; see script.js) ---------- */
+@media (min-width: 1100px) {
+  .js .menu__peek { opacity: 0; transform: translateY(10px); transition: opacity .5s var(--ease), transform .8s var(--ease); }
+  .js .menu__peek.is-on { opacity: 1; transform: none; }
+}
+
+/* ---------- Gallery tiles: in-frame parallax (below 1024px, motion allowed) ----------
+   The image transform is scrubbed by GSAP, so its CSS transform transition
+   (used for the hover zoom) is dropped to stop it lagging behind the scroll. */
+html.tile-parallax .g-item img { transition: clip-path 1.5s var(--ease) var(--d, 0s), filter 1s var(--ease); will-change: transform; }
+
+/* ---------- Gallery corridor (desktop): tiles are unclipped, depth is the reveal ---------- */
+html.corridor-on .g-item img { clip-path: none; }
