@@ -1,7 +1,7 @@
 # CLAUDE.md — Maison
 
-Premium luxury restaurant website. Plain HTML/CSS/JS, no build step, no libraries.
-Files: `index.html`, `style.css`, `script.js` (all in this folder).
+Premium luxury restaurant website. Plain HTML/CSS/JS, no build step. The only libraries are the vendored GSAP, ScrollTrigger, SplitText and Lenis in `vendor/` (plain `<script>` tags, no CDN).
+Files: `index.html`, `style.css`, `motion.css`, `script.js`, `404.html`, `vendor/`.
 
 ## How to work on this project
 
@@ -11,7 +11,7 @@ Files: `index.html`, `style.css`, `script.js` (all in this folder).
 - **Keep explanations short.** Brief summary of meaningful changes; no line-by-line commentary.
 - **Check after changes:** JS syntax (`node --check script.js`), balanced CSS braces, no duplicate IDs, every ID used in JS exists in HTML, no dead in-page anchors, no horizontal overflow at 390 / 820 / 1440 px, no console errors.
 - **Don't claim something is tested unless it was.** Say what needs manual checking.
-- No new dependencies. Prefer simple over clever. Build for a real paying client.
+- No new dependencies beyond the vendored libs. Prefer simple over clever. Build for a real paying client.
 
 ## Design direction
 
@@ -40,6 +40,15 @@ Files: `index.html`, `style.css`, `script.js` (all in this folder).
 
 **Footer open/closed status** uses `Intl.DateTimeFormat` in `America/New_York`; update the time zone and hours together if the restaurant changes.
 
+## Motion layer (GSAP + Lenis)
+
+Lives in the MOTION section at the end of `script.js` plus `motion.css`; hooks are `data-*` attributes in `index.html` (`data-hero-window`, `data-depth`, `data-menu-card`, `#menuPeek`, `data-corridor` / `data-corridor-stage` / `data-z`, `data-plate`, `data-wordmark`, `data-split`).
+- Everything runs inside `gsap.matchMedia()`. Reduced motion: no Lenis, pins or scrub, all content visible. Under 1024px: no pins, transform/opacity/clip-path only. Touch keeps native scrolling (`syncTouch:false`).
+- Three signature moments: hero "window dolly" (pinned), menu card lift (rotateX to flat), gallery corridor (pinned, sets `html.corridor-on`, ends exactly on the static grid so the lightbox works).
+- Modals (mobile menu, lightbox) must call `lenis.stop()/start()` as well as the `inert`/lock logic. Scrollable overlays carry `data-lenis-prevent`.
+- Never put the clip-path on an observed/trigger element, and never leave content hidden if libraries fail to load.
+- Unverified: real-device touch scrolling, reduced-motion path in a real browser.
+
 ## HARD RULE: reservations are never faked
 
 There is **no backend**. The form must never say a booking is confirmed or submitted.
@@ -65,6 +74,7 @@ Skip link, semantic landmarks, `aria-labelledby` sections, `aria-current` on the
 
 - Real photos and web fonts were never visually verified in the sandbox (network blocked). Check on a real browser.
 - `mailto:` hand-off hasn't been tested in a real email client.
+- Structured data (JSON-LD) is intentionally omitted until real business details and a domain exist.
 - Testimonials were removed in the latest redesign (not requested). Add back only if asked, and only with clearly fictional/placeholder attribution.
 - Custom 404 page and Open Graph image are not created yet.
 - Compress/self-host images before launch.

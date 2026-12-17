@@ -12,7 +12,7 @@
   <meta property="og:site_name" content="Maison">
   <meta property="og:title" content="Maison — Contemporary French Dining">
   <meta property="og:description" content="Seasonal tasting menus, a considered cellar, and an evening to remember. Thirty-six seats.">
-  <meta property="og:image" content="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1200&q=80">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?auto=format&fit=crop&w=1200&q=80">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a0908'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='40' text-anchor='middle' fill='%23b49b69'%3EM%3C/text%3E%3C/svg%3E">
@@ -22,6 +22,7 @@
   <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="motion.css">
 
   <!-- Content is only hidden for animation when JavaScript is available -->
   <script>document.documentElement.classList.add('js');</script>
@@ -43,7 +44,7 @@
   <header class="nav" id="nav">
     <a href="#home" class="nav__logo" aria-label="Maison home">Maison</a>
 
-    <nav class="nav__links" id="navLinks" aria-label="Primary">
+    <nav class="nav__links" id="navLinks" aria-label="Primary" data-lenis-prevent>
       <a href="#about" data-link>About</a>
       <a href="#menu" data-link>Menu</a>
       <a href="#gallery" data-link>Gallery</a>
@@ -65,10 +66,10 @@
         <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=2200&q=80" alt="" fetchpriority="high" decoding="async" id="heroImg">
       </div>
       <div class="hero__shade"></div>
-      <div class="hero__frame" aria-hidden="true"></div>
+      <div class="hero__frame" aria-hidden="true" data-hero-window></div>
 
-      <div class="container hero__content">
-        <p class="eyebrow hero__eyebrow">Contemporary French <i aria-hidden="true"></i> Est. 2011</p>
+      <div class="container hero__content" data-hero-content>
+        <p class="eyebrow hero__eyebrow">Contemporary French <i aria-hidden="true"></i> Since 2011</p>
         <h1 class="hero__title">
           <span class="line"><span>An evening,</span></span>
           <span class="line"><span><em>composed.</em></span></span>
@@ -76,16 +77,16 @@
         <div class="hero__foot">
           <p class="hero__sub">Seasonal tasting menus, quietly extraordinary. Thirty-six seats in the heart of New York.</p>
           <div class="hero__actions">
-            <a href="#reserve" class="btn">Reserve a Table</a>
-            <a href="#menu" class="btn btn--ghost">View the Menu</a>
+            <a href="#reserve" class="btn">Reserve a table</a>
+            <a href="#menu" class="btn btn--ghost">View the menu</a>
           </div>
         </div>
       </div>
 
       <div class="hero__info">
         <div class="container hero__info-grid">
-          <p><span>Address</span>27 Marlowe Street, New York</p>
-          <p><span>Dinner</span>Tue – Sat 6 – 11 pm &nbsp;·&nbsp; Sun 5 – 9:30 pm</p>
+          <p><span>Find us</span>27 Marlowe Street, New York</p>
+          <p><span>Dinner service</span>Tue – Sat 6 – 11 pm &nbsp;·&nbsp; Sun 5 – 9:30 pm</p>
           <p><span>Reservations</span><a href="tel:+12125550142">+1 (212) 555-0142</a></p>
         </div>
       </div>
@@ -95,9 +96,9 @@
     <section class="section about" id="about" aria-labelledby="about-title">
       <div class="container about__grid">
         <div class="about__text">
-          <p class="eyebrow reveal"><span class="num">01</span> Our Story</p>
-          <h2 class="title reveal" id="about-title" style="--d:.08s">A table set with<br><em>patience &amp; precision.</em></h2>
-          <p class="lead reveal" style="--d:.16s">
+          <p class="eyebrow reveal"><span class="num">01</span> Our story</p>
+          <h2 class="title reveal" id="about-title" style="--d:.08s" data-split>A table set with<br><em>patience &amp; precision.</em></h2>
+          <p class="lead reveal" style="--d:.16s" data-split>
             Maison began with a simple conviction: that a meal should feel unhurried, and that the finest ingredients need very little interference.
           </p>
           <p class="reveal" style="--d:.24s">
@@ -106,22 +107,22 @@
           <p class="about__sign reveal" style="--d:.3s"><span>Élodie Marchand</span> Chef-Patron</p>
         </div>
 
-        <div class="about__visual">
-          <figure class="frame frame--tall reveal--mask">
-            <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1100&q=80" alt="The Maison dining room">
+        <div class="about__visual" data-about-visual>
+          <figure class="frame frame--tall reveal--mask" data-depth="0.15">
+            <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1100&q=80" alt="A dining room in low, warm light">
           </figure>
-          <figure class="frame frame--small reveal--mask" style="--d:.2s">
-            <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?auto=format&fit=crop&w=700&q=80" alt="Plated seasonal course">
+          <figure class="frame frame--small reveal--mask" style="--d:.2s" data-depth="0.6">
+            <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=700&q=80" alt="A plated course">
           </figure>
-          <span class="about__year" aria-hidden="true">MMXI</span>
+          <span class="about__year" aria-hidden="true" data-depth="0.35">MMXI</span>
         </div>
       </div>
 
       <div class="container">
         <div class="about__stats reveal">
-          <div><strong data-count="36">36</strong><span>Seats</span></div>
-          <div><strong data-count="9">9</strong><span>Courses</span></div>
-          <div><strong data-count="240">240</strong><span>Wines</span></div>
+          <div><strong data-count="36">36</strong><span>seats at the table</span></div>
+          <div><strong data-count="9">9</strong><span>courses, composed nightly</span></div>
+          <div><strong data-count="240">240</strong><span>wines in the cellar</span></div>
         </div>
 
         <div class="about__pillars" data-stagger>
@@ -133,69 +134,72 @@
     </section>
 
     <!-- MENU -->
-    <section class="section menu theme-ivory" id="menu" aria-labelledby="menu-title">
+    <section class="section menu theme-charcoal" id="menu" aria-labelledby="menu-title">
       <div class="container">
         <header class="menu__head">
           <div>
-            <p class="eyebrow reveal"><span class="num">02</span> The Menu</p>
-            <h2 class="title reveal" id="menu-title" style="--d:.08s">Seasonal, <em>always.</em></h2>
+            <p class="eyebrow reveal"><span class="num">02</span> The menu</p>
+            <h2 class="title reveal" id="menu-title" style="--d:.08s" data-split>Seasonal, <em>always.</em></h2>
           </div>
           <p class="menu__note reveal" style="--d:.16s">Our menu changes with the market. A nine-course tasting experience is also available — ask your server.</p>
         </header>
 
-        <div class="menu__tabs reveal" role="tablist" aria-label="Menu categories" id="menuTabs"></div>
-        <div class="menu__panel" id="menuPanel" role="tabpanel" tabindex="0"></div>
-        <noscript><p class="menu__nojs">Please enable JavaScript to browse the menu, or call us on +1 (212) 555-0142.</p></noscript>
+        <div class="menu__sheet theme-ivory" data-menu-card>
+          <figure class="menu__peek" id="menuPeek" aria-hidden="true"><img alt="" src=""></figure>
+          <div class="menu__tabs reveal" role="tablist" aria-label="Menu categories" id="menuTabs"></div>
+          <div class="menu__panel" id="menuPanel" role="tabpanel" tabindex="0"></div>
+          <noscript><p class="menu__nojs">Please enable JavaScript to browse the menu, or call us on +1 (212) 555-0142.</p></noscript>
 
-        <aside class="menu__tasting reveal" aria-label="Tasting menu">
-          <div>
-            <h3>The Tasting Menu</h3>
-            <p>Nine courses, composed nightly by the chef. $185 per guest &nbsp;·&nbsp; wine pairing $120.</p>
-          </div>
-          <a href="#reserve" class="btn">Reserve the Tasting</a>
-        </aside>
+          <aside class="menu__tasting reveal" aria-label="Tasting menu">
+            <div>
+              <h3>The Tasting Menu</h3>
+              <p>Nine courses, composed nightly by the chef. $185 per guest &nbsp;·&nbsp; wine pairing $120.</p>
+            </div>
+            <a href="#reserve" class="btn">Reserve the tasting</a>
+          </aside>
+        </div>
 
         <p class="menu__foot reveal">
-          <span class="tag">V</span> Vegetarian &nbsp;&nbsp; <span class="tag">GF</span> Gluten-free &nbsp;&nbsp; Please inform us of any allergies before ordering.
+          <span class="tag">V</span> Vegetarian &nbsp;&nbsp; <span class="tag">GF</span> Gluten-free &nbsp;&nbsp; Please tell us about any allergies before ordering.
         </p>
       </div>
     </section>
 
     <!-- GALLERY -->
-    <section class="section gallery" id="gallery" aria-labelledby="gallery-title">
+    <section class="section gallery" id="gallery" aria-labelledby="gallery-title" data-corridor>
       <div class="container">
         <header class="gallery__head">
           <div>
-            <p class="eyebrow reveal"><span class="num">03</span> Gallery</p>
-            <h2 class="title reveal" id="gallery-title" style="--d:.08s">Moments from <em>the table.</em></h2>
+            <p class="eyebrow reveal">The room, the table</p>
+            <h2 class="title reveal" id="gallery-title" style="--d:.08s" data-split>Moments from <em>the table.</em></h2>
           </div>
           <p class="gallery__note reveal" style="--d:.16s">Select any image to view it larger.</p>
         </header>
 
-        <div class="gallery__grid" id="galleryGrid">
-          <button type="button" class="g-item g-1 reveal--mask" aria-haspopup="dialog" aria-label="View larger: Hand-dived scallop, brown butter, citrus" data-caption="Hand-dived scallop, brown butter, citrus">
-            <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1200&q=80" alt="Hand-dived scallop">
-            <span aria-hidden="true"><b>01</b>Hand-dived scallop</span>
+        <div class="gallery__grid" id="galleryGrid" data-corridor-stage>
+          <button type="button" class="g-item g-1 reveal--mask" aria-haspopup="dialog" aria-label="View larger: A seasonal course" data-caption="A seasonal course" data-z="-0.6">
+            <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=1200&q=80" alt="A seasonal course">
+            <span aria-hidden="true"><b>01</b>Seasonal course</span>
           </button>
-          <button type="button" class="g-item g-2 reveal--mask" style="--d:.1s" aria-haspopup="dialog" aria-label="View larger: Dry-aged duck, cherry, black pepper" data-caption="Dry-aged duck, cherry, black pepper">
-            <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=80" alt="Dry-aged duck">
-            <span aria-hidden="true"><b>02</b>Dry-aged duck</span>
+          <button type="button" class="g-item g-2 reveal--mask" style="--d:.1s" aria-haspopup="dialog" aria-label="View larger: Wine, poured at the table" data-caption="Wine, poured at the table" data-z="0.4">
+            <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=900&q=80" alt="Wine, poured at the table">
+            <span aria-hidden="true"><b>02</b>From the cellar</span>
           </button>
-          <button type="button" class="g-item g-3 reveal--mask" style="--d:.2s" aria-haspopup="dialog" aria-label="View larger: The dining room, candlelit" data-caption="The dining room, candlelit">
-            <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80" alt="The dining room">
+          <button type="button" class="g-item g-3 reveal--mask" style="--d:.2s" aria-haspopup="dialog" aria-label="View larger: The dining room, in low light" data-caption="The dining room, in low light" data-z="1">
+            <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=900&q=80" alt="The dining room, in low light">
             <span aria-hidden="true"><b>03</b>The dining room</span>
           </button>
-          <button type="button" class="g-item g-4 reveal--mask" aria-haspopup="dialog" aria-label="View larger: Garden vegetables, herb emulsion" data-caption="Garden vegetables, herb emulsion">
-            <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=900&q=80" alt="Garden vegetables">
-            <span aria-hidden="true"><b>04</b>From the garden</span>
+          <button type="button" class="g-item g-4 reveal--mask" aria-haspopup="dialog" aria-label="View larger: A plate from the kitchen" data-caption="A plate from the kitchen" data-z="-1">
+            <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1482049016688-2d3e1b311543?auto=format&fit=crop&w=900&q=80" alt="A plate from the kitchen">
+            <span aria-hidden="true"><b>04</b>From the kitchen</span>
           </button>
-          <button type="button" class="g-item g-5 reveal--mask" style="--d:.1s" aria-haspopup="dialog" aria-label="View larger: Day-boat salmon, beurre blanc" data-caption="Day-boat salmon, beurre blanc">
-            <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=1100&q=80" alt="Day-boat salmon">
-            <span aria-hidden="true"><b>05</b>Day-boat salmon</span>
+          <button type="button" class="g-item g-5 reveal--mask" style="--d:.1s" aria-haspopup="dialog" aria-label="View larger: An evening at the table" data-caption="An evening at the table" data-z="0.7">
+            <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=1100&q=80" alt="An evening at the table">
+            <span aria-hidden="true"><b>05</b>An evening together</span>
           </button>
-          <button type="button" class="g-item g-6 reveal--mask" style="--d:.2s" aria-haspopup="dialog" aria-label="View larger: An evening at Maison" data-caption="An evening at Maison">
-            <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1551218808-94e220e084d2?auto=format&fit=crop&w=900&q=80" alt="Evening service">
-            <span aria-hidden="true"><b>06</b>Evening service</span>
+          <button type="button" class="g-item g-6 reveal--mask" style="--d:.2s" aria-haspopup="dialog" aria-label="View larger: A drink to begin" data-caption="A drink to begin" data-z="-0.3">
+            <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?auto=format&fit=crop&w=900&q=80" alt="A drink to begin">
+            <span aria-hidden="true"><b>06</b>To begin</span>
           </button>
         </div>
       </div>
@@ -203,11 +207,11 @@
 
     <!-- RESERVATION -->
     <section class="section reserve theme-charcoal" id="reserve" aria-labelledby="reserve-title">
-      <div class="reserve__bg" aria-hidden="true"></div>
+      <div class="reserve__bg" aria-hidden="true" data-plate></div>
       <div class="container reserve__grid">
         <div class="reserve__intro">
-          <p class="eyebrow reveal"><span class="num">04</span> Reservations</p>
-          <h2 class="title reveal" id="reserve-title" style="--d:.08s">Join us <em>this evening.</em></h2>
+          <p class="eyebrow reveal"><span class="num">03</span> Reservations</p>
+          <h2 class="title reveal" id="reserve-title" style="--d:.08s" data-split>Join us <em>this evening.</em></h2>
           <p class="reveal" style="--d:.16s">
             Tables are released thirty days in advance. For parties of seven or more, private dining, or special occasions, please call us directly on <a class="textlink" href="tel:+12125550142">+1 (212) 555-0142</a>.
           </p>
@@ -276,7 +280,7 @@
               <input type="text" id="company" name="company" tabindex="-1" autocomplete="off">
             </div>
 
-            <button type="submit" class="btn btn--full">Review Request</button>
+            <button type="submit" class="btn btn--full">Review request</button>
             <p class="form__fine">You will review your request before anything is sent.</p>
           </form>
 
@@ -287,7 +291,7 @@
             <dl class="review__list" id="reviewList"></dl>
             <p class="review__note">Nothing has been sent yet. Press the button to open your email app with these details filled in, then send the message. Prefer to speak to someone? Call <a class="textlink" href="tel:+12125550142">+1 (212) 555-0142</a>.</p>
             <div class="review__actions">
-              <a class="btn" id="sendMail" href="#">Open Email App</a>
+              <a class="btn" id="sendMail" href="#">Open email app</a>
               <button class="btn btn--ghost" id="editRequest" type="button">Edit details</button>
             </div>
           </div>
@@ -299,10 +303,9 @@
     <section class="section contact" id="contact" aria-labelledby="contact-title">
       <div class="container contact__grid">
         <div class="contact__lead">
-          <p class="eyebrow reveal"><span class="num">05</span> Visit</p>
-          <h2 class="title reveal" id="contact-title" style="--d:.08s">Find <em>Maison.</em></h2>
+          <p class="eyebrow reveal">Visit us</p>
+          <h2 class="title reveal" id="contact-title" style="--d:.08s" data-split>Find <em>Maison.</em></h2>
           <address class="contact__address reveal" style="--d:.16s">27 Marlowe Street<br>New York, NY 10012</address>
-          <p class="reveal" style="--d:.24s">New York, NY</p>
         </div>
 
         <dl class="contact__list" data-stagger>
@@ -353,10 +356,11 @@
         <a href="#home" class="footer__totop">Back to top <span aria-hidden="true">↑</span></a>
       </div>
     </div>
+    <p class="footer__wordmark" aria-hidden="true" data-wordmark>Maison</p>
   </footer>
 
   <!-- Lightbox -->
-  <div class="lightbox" id="lightbox" hidden aria-modal="true" role="dialog" aria-label="Image viewer">
+  <div class="lightbox" id="lightbox" hidden aria-modal="true" role="dialog" aria-label="Image viewer" data-lenis-prevent>
     <p class="lightbox__count" id="lbCount" aria-live="polite"></p>
     <button type="button" class="lightbox__close" id="lbClose" aria-label="Close image viewer">&times;</button>
     <button type="button" class="lightbox__nav lightbox__prev" id="lbPrev" aria-label="Previous image">&#8592;</button>
@@ -367,6 +371,10 @@
     <button type="button" class="lightbox__nav lightbox__next" id="lbNext" aria-label="Next image">&#8594;</button>
   </div>
 
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
+  <script src="vendor/SplitText.min.js"></script>
+  <script src="vendor/lenis.min.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
