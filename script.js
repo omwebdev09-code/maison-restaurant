@@ -49,10 +49,10 @@
     body.classList.add('loaded');
     store.set('maison-seen', '1');
   };
-  const introDelay = reduceMotion.matches ? 0 : (store.get('maison-seen') ? 500 : 1700);
+  const introDelay = reduceMotion.matches ? 0 : (store.get('maison-seen') ? 200 : 700);
   if (document.readyState === 'complete') setTimeout(reveal, introDelay);
   else window.addEventListener('load', () => setTimeout(reveal, introDelay));
-  setTimeout(reveal, 4500); // safety fallback
+  setTimeout(reveal, 3000); // safety fallback
 
   $('#year').textContent = new Date().getFullYear();
 
@@ -98,21 +98,21 @@
      Lenis when motion is allowed; a small rAF fallback otherwise
      (instant under reduced motion). */
   let scrollRaf = 0;
-  const easeInOut = t => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const expoOut = t => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t)); // decisive start, no long tail
   const scrollToY = (y, done) => {
     cancelAnimationFrame(scrollRaf);
     const start = window.scrollY, dist = y - start;
     if (lenis) {
       if (Math.abs(dist) < 2) { if (done) done(); return; }
-      lenis.scrollTo(y, { duration: Math.min(1.6, Math.max(.8, Math.abs(dist) * 0.0005)), easing: easeInOut, onComplete: done });
+      lenis.scrollTo(y, { duration: Math.min(1, Math.max(.6, Math.abs(dist) * 0.00012)), easing: expoOut, onComplete: done });
       return;
     }
     if (reduceMotion.matches || Math.abs(dist) < 2) { window.scrollTo(0, y); if (done) done(); return; }
-    const dur = Math.min(1500, Math.max(700, Math.abs(dist) * 0.45));
+    const dur = Math.min(900, Math.max(450, Math.abs(dist) * 0.12));
     const t0 = performance.now();
     const step = (now) => {
       const p = Math.min(1, (now - t0) / dur);
-      window.scrollTo(0, start + dist * easeInOut(p));
+      window.scrollTo(0, start + dist * expoOut(p));
       if (p < 1) scrollRaf = requestAnimationFrame(step);
       else if (done) done();
     };
@@ -156,13 +156,13 @@
      to them (see MOTION below).
      ========================================================== */
   $$('[data-stagger]').forEach(group => {
-    $$('.reveal', group).forEach((el, i) => el.style.setProperty('--d', `${i * 0.09}s`));
+    $$('.reveal', group).forEach((el, i) => el.style.setProperty('--d', `${i * 0.05}s`));
   });
   const revealObserver = new IntersectionObserver((entries, obs) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) { entry.target.classList.add('in'); obs.unobserve(entry.target); }
     });
-  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+  }, { threshold: 0.08, rootMargin: '0px 0px -2% 0px' });
   $$('.reveal, .reveal--mask').forEach(el => revealObserver.observe(el));
 
   const counters = $$('[data-count]');
@@ -176,7 +176,7 @@
         if (reduceMotion.matches) { el.textContent = end; return; }
         const t0 = performance.now();
         const tick = (now) => {
-          const p = Math.min(1, (now - t0) / 1600);
+          const p = Math.min(1, (now - t0) / 900);
           el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3)));
           if (p < 1) requestAnimationFrame(tick);
         };
@@ -552,7 +552,7 @@
     refreshSoon();
     if (lenis) {
       const r = review.getBoundingClientRect();
-      lenis.scrollTo(review, { offset: -Math.max(0, (window.innerHeight - r.height) / 2), duration: 1.1 });
+      lenis.scrollTo(review, { offset: -Math.max(0, (window.innerHeight - r.height) / 2), duration: 0.75, easing: expoOut });
     } else {
       review.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'center' });
     }
@@ -614,7 +614,7 @@
   /* ---------- Smooth scrolling (wheel only; touch keeps native momentum) ---------- */
   mm.add('(prefers-reduced-motion: no-preference)', () => {
     if (!HAS_LENIS) return undefined;
-    lenis = new window.Lenis({ autoRaf: false, lerp: 0.09, smoothWheel: true, syncTouch: false });
+    lenis = new window.Lenis({ autoRaf: false, lerp: 0.16, wheelMultiplier: 1.05, smoothWheel: true, syncTouch: false });
     const raf = (time) => lenis.raf(time * 1000);
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add(raf);
@@ -655,7 +655,7 @@
       if (desktop) {
         gsap.timeline({
           defaults: { ease: 'none' },
-          scrollTrigger: { trigger: hero, start: 'top top', end: '+=100%', pin: true, scrub: 0.6, anticipatePin: 1, refreshPriority: 3, invalidateOnRefresh: true }
+          scrollTrigger: { trigger: hero, start: 'top top', end: '+=65%', pin: true, scrub: 0.15, anticipatePin: 1, refreshPriority: 3, invalidateOnRefresh: true }
         })
           .fromTo(heroMedia, { scale: 1 }, { scale: 1.25, duration: 1 }, 0)
           .fromTo(heroFrame, { scale: 1 }, { scale: 1.12, duration: 1, ease: 'power1.in' }, 0)
@@ -684,8 +684,8 @@
         splits.push(SplitText.create(el, {
           type: 'lines', mask: 'lines', linesClass: 'split-line', aria: 'none', autoSplit: true,
           onSplit: (self) => gsap.from(self.lines, {
-            yPercent: 105, duration: 1.15, ease: 'power3.out', stagger: 0.09,
-            scrollTrigger: { trigger: el, start: 'top 86%', once: true }
+            yPercent: 105, duration: 0.65, ease: 'expo.out', stagger: 0.05,
+            scrollTrigger: { trigger: el, start: 'top 90%', once: true }
           })
         }));
       });
@@ -711,7 +711,7 @@
       const o = { v: 0 };
       el.textContent = '0';
       gsap.to(o, {
-        v: end, duration: 1.6, ease: 'power3.out',
+        v: end, duration: 0.9, ease: 'expo.out',
         onUpdate: () => { el.textContent = Math.round(o.v); },
         onComplete: () => { el.textContent = end; },
         scrollTrigger: { trigger: el, start: 'top 88%', once: true }
@@ -725,9 +725,9 @@
       gsap.fromTo(card,
         { rotationX: desktop ? 14 : 7, y: desktop ? 90 : 48, scale: 0.96, transformOrigin: '50% 0%',
           boxShadow: '0 12px 24px -16px rgba(0, 0, 0, .5), 0 4px 12px -8px rgba(0, 0, 0, .4)' },
-        { rotationX: 0, y: 0, scale: 1, ease: 'power1.out',
+        { rotationX: 0, y: 0, scale: 1, ease: 'power3.out',
           boxShadow: '0 50px 90px -40px rgba(0, 0, 0, .85), 0 18px 40px -22px rgba(0, 0, 0, .6)',
-          scrollTrigger: { trigger: card, start: 'top bottom', end: 'top 40%', scrub: 0.5 } });
+          scrollTrigger: { trigger: card, start: 'top bottom', end: 'top 62%', scrub: 0.12 } });
     }
 
     /* ----- 3. Gallery: a corridor of tiles travelling toward the camera ----- */
@@ -738,8 +738,8 @@
       if (desktop) {
         root.classList.add('corridor-on'); // switches the grid to the perspective stage (style.css)
         const tl = gsap.timeline({
-          defaults: { ease: 'power1.out' },
-          scrollTrigger: { trigger: corridor, start: 'top top', end: '+=150%', pin: true, scrub: 0.8, anticipatePin: 1, refreshPriority: 2 }
+          defaults: { ease: 'power3.out' },
+          scrollTrigger: { trigger: corridor, start: 'top top', end: '+=95%', pin: true, scrub: 0.15, anticipatePin: 1, refreshPriority: 2 }
         });
         tiles.forEach((tile, i) => {
           const z = gsap.utils.clamp(-1, 1, parseFloat(tile.dataset.z) || 0);
@@ -748,10 +748,10 @@
           tl.fromTo(tile,
             { z: -420 - (z + 1) * 320, x: col * 60, y: (z - 0.2) * 40, rotationY: -col * 6, autoAlpha: 0.12 },
             { z: overshoot ? 60 : 0, x: 0, y: 0, rotationY: 0, autoAlpha: 1, duration: 0.6 },
-            i * 0.07 + (1 - (z + 1) / 2) * 0.15);
-          if (overshoot) tl.to(tile, { z: 0, duration: 0.2, ease: 'power1.inOut' }, '>');
+            i * 0.045 + (1 - (z + 1) / 2) * 0.1);
+          if (overshoot) tl.to(tile, { z: 0, duration: 0.12, ease: 'power2.out' }, '>');
         });
-        tl.to({}, { duration: 0.18 }); // a beat at rest: the grid is readable and clickable
+        tl.to({}, { duration: 0.12 }); // a beat at rest: the grid is readable and clickable
       } else {
         root.classList.add('tile-parallax');
         tiles.forEach(tile => {
@@ -778,8 +778,8 @@
     const wordmark = $('[data-wordmark]');
     if (wordmark) {
       gsap.fromTo(wordmark, { yPercent: 38, autoAlpha: 0 }, {
-        yPercent: 0, autoAlpha: 1, ease: 'none',
-        scrollTrigger: { trigger: wordmark, start: 'top bottom', end: 'max', scrub: 0.6 }
+        yPercent: 0, autoAlpha: 1, ease: 'power2.out',
+        scrollTrigger: { trigger: wordmark, start: 'top bottom', end: 'max', scrub: 0.15 }
       });
     }
 
