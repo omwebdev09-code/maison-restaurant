@@ -49,6 +49,10 @@ Lives in the MOTION section at the end of `script.js` plus `motion.css`; hooks a
 - Never put the clip-path on an observed/trigger element, and never leave content hidden if libraries fail to load.
 - Unverified: real-device touch scrolling, reduced-motion path in a real browser.
 
+## Deployment (Cloudflare)
+
+Hosted on Cloudflare Workers static assets as the Worker `maison-restaurant` (https://maison-restaurant.omwebdev09.workers.dev). Deploy with `node deploy.mjs` (stages only the site files into `dist/`, then `cf deploy ./dist`; add `--dry-run` to preview). Do not use Vercel. Any new publishable file must be added to the list in `deploy.mjs`. Custom domain not connected yet.
+
 ## HARD RULE: reservations are never faked
 
 There is **no backend**. The form must never say a booking is confirmed or submitted.
