@@ -794,7 +794,7 @@
         root.classList.add('corridor-on'); // switches the grid to the perspective stage (style.css)
         const tl = gsap.timeline({
           defaults: { ease: 'power3.out' },
-          scrollTrigger: { trigger: corridor, start: 'top top', end: '+=95%', pin: true, scrub: 0.15, anticipatePin: 1, refreshPriority: 2 }
+          scrollTrigger: { trigger: corridor, start: 'top top', end: '+=50%', pin: true, scrub: 0.1, anticipatePin: 1, refreshPriority: 2 }
         });
         // All tiles start and travel together; depth comes from their different
         // starting distances (data-z), not from a stagger.
