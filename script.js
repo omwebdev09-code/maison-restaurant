@@ -43,16 +43,14 @@
     refreshTimer = setTimeout(() => ScrollTrigger.refresh(), 220);
   };
 
-  /* ---------- Loader (shorter on repeat visits within a session) ---------- */
+  /* ---------- Hero entrance: starts straight away, no splash screen ---------- */
   const reveal = () => {
     if (body.classList.contains('loaded')) return;
     body.classList.add('loaded');
     store.set('maison-seen', '1');
   };
-  const introDelay = reduceMotion.matches ? 0 : (store.get('maison-seen') ? 200 : 700);
-  if (document.readyState === 'complete') setTimeout(reveal, introDelay);
-  else window.addEventListener('load', () => setTimeout(reveal, introDelay));
-  setTimeout(reveal, 3000); // safety fallback
+  requestAnimationFrame(() => requestAnimationFrame(reveal)); // one painted frame first so the entrance transitions
+  setTimeout(reveal, 600); // safety fallback (rAF pauses in hidden tabs)
 
   $('#year').textContent = new Date().getFullYear();
 

@@ -14,12 +14,7 @@
 :root { --ease-snap: cubic-bezier(.16, 1, .3, 1); }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* Loader: ~0.7s on screen, then a quick wipe */
-  .loader { transition: clip-path .7s var(--ease-snap), visibility 0s .7s; }
-  .loader__mark { animation: fadeUp .6s var(--ease-snap) both; transition: opacity .3s var(--ease-snap), transform .5s var(--ease-snap); }
-  .loader__line { animation: grow .65s var(--ease-snap) .05s forwards; transition: opacity .25s; }
-
-  /* Hero entrance: title lines land while the curtain lifts, then the rest */
+  /* Hero entrance: title lines land first, then the rest */
   .js .hero__eyebrow, .js .hero__foot, .js .hero__info { transition: opacity .7s var(--ease-snap) .4s, transform .7s var(--ease-snap) .4s; }
   .js .hero__foot { transition-delay: .5s; }
   .js .hero__info { transition-delay: .6s; }
