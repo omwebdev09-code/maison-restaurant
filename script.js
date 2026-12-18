@@ -163,7 +163,62 @@
       if (entry.isIntersecting) { entry.target.classList.add('in'); obs.unobserve(entry.target); }
     });
   }, { threshold: 0.08, rootMargin: '0px 0px -2% 0px' });
-  $$('.reveal, .reveal--mask').forEach(el => revealObserver.observe(el));
+  $$('.reveal, .reveal--mask')
+    .filter(el => !el.closest('[data-reveal-group]'))
+    .forEach(el => revealObserver.observe(el));
+
+  /* ---------- Grouped image reveals ----------
+     Every .reveal--mask inside a [data-reveal-group] plays its curtain in
+     the same frame, and only once every photo in the group has loaded and
+     decoded, so nothing pops in on its own. A 4s cap per photo means a slow
+     or broken image can never keep the group hidden. */
+  const IMG_TIMEOUT = 4000;
+  const imageReady = (img) => {
+    if (img.loading === 'lazy') img.loading = 'eager'; // a lazy offscreen img would never settle
+    const settled = (img.complete && img.naturalWidth > 0)
+      ? Promise.resolve()
+      : new Promise(res => {
+        if (img.complete) { res(); return; } // already failed
+        img.addEventListener('load', () => res(), { once: true });
+        img.addEventListener('error', () => res(), { once: true });
+      });
+    const decoded = settled.then(() => (img.decode && img.naturalWidth > 0 ? img.decode().catch(() => {}) : undefined));
+    return Promise.race([decoded, new Promise(res => setTimeout(res, IMG_TIMEOUT))]);
+  };
+  const revealGroups = new Map(); // group element -> { reveal(), onReveal(fn), done }
+  $$('[data-reveal-group]').forEach(group => {
+    const items = $$('.reveal--mask', group);
+    const imgs = $$('img', group);
+    const listeners = [];
+    const state = { done: false, onReveal(fn) { if (state.done) fn(); else listeners.push(fn); } };
+    let readyP = null;
+    const ready = () => readyP || (readyP = Promise.all(imgs.map(imageReady)));
+    state.reveal = () => {
+      if (state.done) return;
+      state.done = true;
+      requestAnimationFrame(() => { // one frame: every curtain starts together
+        items.forEach(el => { el.style.setProperty('--d', '0s'); el.classList.add('in'); });
+        listeners.splice(0).forEach(fn => fn());
+      });
+    };
+    revealGroups.set(group, state);
+
+    if (reduceMotion.matches || !('IntersectionObserver' in window)) { ready(); state.reveal(); return; }
+
+    // Start loading/decoding about 1.5 viewports ahead of the group
+    const nearObserver = new IntersectionObserver((entries, obs) => {
+      if (entries.some(e => e.isIntersecting)) { ready(); obs.disconnect(); }
+    }, { rootMargin: '150% 0px 150% 0px' });
+    nearObserver.observe(group);
+
+    // Reveal once the group is on screen AND its photos are ready
+    const viewObserver = new IntersectionObserver((entries, obs) => {
+      if (!entries.some(e => e.isIntersecting)) return;
+      obs.disconnect();
+      ready().then(state.reveal);
+    }, { threshold: 0.08, rootMargin: '0px 0px 15% 0px' });
+    viewObserver.observe(group);
+  });
 
   const counters = $$('[data-count]');
   if (!HAS_GSAP) { // plain fallback; with GSAP the counters live in MOTION
@@ -741,6 +796,8 @@
           defaults: { ease: 'power3.out' },
           scrollTrigger: { trigger: corridor, start: 'top top', end: '+=95%', pin: true, scrub: 0.15, anticipatePin: 1, refreshPriority: 2 }
         });
+        // All tiles start and travel together; depth comes from their different
+        // starting distances (data-z), not from a stagger.
         tiles.forEach((tile, i) => {
           const z = gsap.utils.clamp(-1, 1, parseFloat(tile.dataset.z) || 0);
           const col = (i % 3) - 1; // -1 left, 0 centre, 1 right
@@ -748,10 +805,19 @@
           tl.fromTo(tile,
             { z: -420 - (z + 1) * 320, x: col * 60, y: (z - 0.2) * 40, rotationY: -col * 6, autoAlpha: 0.12 },
             { z: overshoot ? 60 : 0, x: 0, y: 0, rotationY: 0, autoAlpha: 1, duration: 0.6 },
-            i * 0.045 + (1 - (z + 1) / 2) * 0.1);
-          if (overshoot) tl.to(tile, { z: 0, duration: 0.12, ease: 'power2.out' }, '>');
+            0);
+          if (overshoot) tl.to(tile, { z: 0, duration: 0.12, ease: 'power2.out' }, 0.6);
         });
-        tl.to({}, { duration: 0.12 }); // a beat at rest: the grid is readable and clickable
+        tl.to({}, { duration: 0.12 }, 0.72); // a beat at rest: the grid is readable and clickable
+
+        // The corridor turns the clip-path curtain off, so hold the photos back
+        // with opacity until the whole group is ready, then fade them in together.
+        const group = revealGroups.get(stage);
+        if (group && !group.done) {
+          const imgs = tiles.map(t => $('img', t)).filter(Boolean);
+          gsap.set(imgs, { opacity: 0 });
+          group.onReveal(() => ctx.add(() => gsap.to(imgs, { opacity: 1, duration: 0.8, ease: 'power2.out', overwrite: true })));
+        }
       } else {
         root.classList.add('tile-parallax');
         tiles.forEach(tile => {
