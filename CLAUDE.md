@@ -58,6 +58,10 @@ Hosted on Cloudflare Workers static assets as the Worker `maison-restaurant` (ht
 There is **no backend**. The form must never say a booking is confirmed or submitted.
 Current flow: "Review Request" → review panel stating *"Nothing has been sent yet"* → "Send by Email" (`mailto:` built from `data-email` on `#reserveForm`) + "Edit details" + phone fallback. Keep this honest. If a real booking system (e.g. an embed or API) is added later, only then change the wording.
 
+## Concept-site disclosure (keep)
+
+The footer states this is a concept site by Rovain and the contact details are deliberately fake and obviously unreal: phone `+00 (000) 000-0000`, emails `@not-a-real-restaurant.invalid`, address `1 Imaginary Lane, Nowhere, XX 00000`. Do not swap in realistic-looking details.
+
 ## Placeholders to replace before launch
 
 All business details are fictional:
